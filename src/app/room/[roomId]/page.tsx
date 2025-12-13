@@ -46,15 +46,22 @@ return res.data?.ttl ?? null;
     const [isDestructOpen, setIsDestructOpen] = useState(false);
     const [showWelcomeDialog, setShowWelcomeDialog] = useState(isCreator);
     const [shareCopyStatus, setShareCopyStatus] = useState<"idle" | "copied">("idle");
-    const [roomUrl] = useState(() => {
-        if (typeof window === "undefined") return "";
-        // Always construct the correct room URL without query parameters
-        const origin = window.location.origin;
-        return `${origin}/room/${roomId}`;
-    });
+    const [roomUrl, setRoomUrl] = useState("");
     const MAX_CHARS = 1000;
     const charCount = input.length;
     const isOverLimit = charCount > MAX_CHARS;
+     
+    // Set room URL after component mounts with slight delay to ensure page is fully rendered
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            if (typeof window !== "undefined") {
+                const origin = window.location.origin;
+                setRoomUrl(`${origin}/room/${roomId}`);
+            }
+        }, 100);
+        return () => clearTimeout(timer);
+    }, [roomId]);
+
      const {data:messages,refetch}=useQuery({
         queryKey:["messages",roomId],
         queryFn:async()=>{
