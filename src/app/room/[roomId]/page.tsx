@@ -46,7 +46,12 @@ return res.data?.ttl ?? null;
     const [isDestructOpen, setIsDestructOpen] = useState(false);
     const [showWelcomeDialog, setShowWelcomeDialog] = useState(isCreator);
     const [shareCopyStatus, setShareCopyStatus] = useState<"idle" | "copied">("idle");
-    const [roomUrl] = useState(() => typeof window !== "undefined" ? window.location.href : "");
+    const [roomUrl] = useState(() => {
+        if (typeof window === "undefined") return "";
+        // Always construct the correct room URL without query parameters
+        const origin = window.location.origin;
+        return `${origin}/room/${roomId}`;
+    });
     const MAX_CHARS = 1000;
     const charCount = input.length;
     const isOverLimit = charCount > MAX_CHARS;
