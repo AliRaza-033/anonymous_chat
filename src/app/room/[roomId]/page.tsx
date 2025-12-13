@@ -163,7 +163,7 @@ const {mutate:destroyRoom}=useMutation({
         }
     };
 
-  return <main className="flex min-h-screen flex-col max-h-screen overflow-hidden bg-linear-to-br from-zinc-950 via-black to-zinc-950">
+  return <main className="flex min-h-screen flex-col h-screen overflow-hidden bg-linear-to-br from-zinc-950 via-black to-zinc-950">
    {/* Welcome Dialog */}
    <Dialog open={showWelcomeDialog} onOpenChange={setShowWelcomeDialog}>
         <DialogContent className="bg-zinc-950 border-zinc-800 max-w-[calc(100%-2rem)] sm:max-w-md">
@@ -232,38 +232,38 @@ const {mutate:destroyRoom}=useMutation({
         </DialogContent>
     </Dialog>
    
-   <header className="border-b border-zinc-800/50 backdrop-blur-md bg-zinc-900/80 p-2 sm:p-4 shadow-lg">
-<div className="flex flex-wrap items-center justify-between max-w-7xl mx-auto w-full gap-2">
-{/* Left: Room Info */}
-<div className="flex items-center gap-2 sm:gap-4 flex-1 justify-start">
-    <div className="flex flex-col">
-<span className="text-[9px] sm:text-xs text-zinc-500 uppercase tracking-wider flex items-center gap-0.5 sm:gap-1">
-<Users className="h-2 w-2 sm:h-3 sm:w-3" />
-Room
+   <header className="border-b border-zinc-800/50 backdrop-blur-md bg-zinc-900/80 p-2 sm:p-3 shadow-lg flex-shrink-0">
+<div className="flex items-center justify-between max-w-7xl mx-auto w-full gap-1.5 sm:gap-2">
+{/* Left: Room Info - Simplified for mobile */}
+<div className="flex items-center gap-1.5 sm:gap-3 flex-1 min-w-0">
+    <div className="flex flex-col min-w-0 flex-1">
+<span className="text-[8px] sm:text-xs text-zinc-500 uppercase tracking-wider flex items-center gap-0.5">
+<Hash className="h-2 w-2 sm:h-3 sm:w-3" />
+<span className="hidden sm:inline">Room</span>
 </span>
-<div className="flex items-center gap-1 mt-0.5">
-<span className="font-bold text-green-500 font-mono text-[10px] sm:text-sm truncate max-w-25 sm:max-w-none">{roomId}</span>
+<div className="flex items-center gap-0.5 sm:gap-1 mt-0.5 min-w-0">
+<span className="font-bold text-green-500 font-mono text-[9px] sm:text-sm truncate">{roomId}</span>
 <Button 
   onClick={()=>copyLink()} 
   variant="ghost" 
   size="sm"
-  className="h-5 sm:h-6 px-1 sm:px-2 text-[9px] sm:text-xs"
+  className="h-4 sm:h-6 px-0.5 sm:px-2 text-[8px] sm:text-xs flex-shrink-0"
 >
     {copyStatus === "COPIED" ? <Check className="h-2 w-2 sm:h-3 sm:w-3" /> : <Copy className="h-2 w-2 sm:h-3 sm:w-3" />}
-    {copyStatus}
+    <span className="hidden sm:inline ml-1">{copyStatus}</span>
 </Button>
 </div>
     </div>
-<div className="h-6 sm:h-7 w-px bg-zinc-800"></div>
+<div className="h-5 sm:h-7 w-px bg-zinc-800 flex-shrink-0"></div>
 
-<div className="flex flex-col">
-<span className="text-[9px] sm:text-xs text-zinc-500 uppercase tracking-wider flex items-center gap-0.5 sm:gap-1">
+<div className="flex flex-col items-center flex-shrink-0">
+<span className="text-[8px] sm:text-xs text-zinc-500 uppercase tracking-wider flex items-center gap-0.5">
 <Clock className="h-2 w-2 sm:h-3 sm:w-3" />
-Time Left
+<span className="hidden sm:inline">Time</span>
 </span>
 <Badge 
   variant="outline" 
-  className={`text-[10px] sm:text-sm font-bold font-mono mt-0.5 px-1.5 sm:px-2 h-5 sm:h-auto border ${(timeRemaining ?? ttlData) !== null && (timeRemaining ?? ttlData)! <= 60 ? 'text-red-500 border-red-500/50 bg-red-950/20':'text-amber-500 border-amber-500/50 bg-amber-950/20'}`}
+  className={`text-[9px] sm:text-sm font-bold font-mono mt-0.5 px-1 sm:px-2 h-4 sm:h-auto border ${(timeRemaining ?? ttlData) !== null && (timeRemaining ?? ttlData)! <= 60 ? 'text-red-500 border-red-500/50 bg-red-950/20':'text-amber-500 border-amber-500/50 bg-amber-950/20'}`}
 >
 {(timeRemaining ?? ttlData)!==null ? formatTimeRemaining((timeRemaining ?? ttlData)!):"--:--"}
 </Badge>
@@ -277,11 +277,10 @@ Time Left
     <Button 
       variant="destructive"
       size="sm"
-      className="flex items-center gap-1.5 sm:gap-2 h-7 sm:h-8 text-[10px] sm:text-sm"
+      className="flex items-center gap-1 sm:gap-2 h-6 sm:h-8 text-[9px] sm:text-sm px-2 sm:px-3 flex-shrink-0"
     >
-      <Bomb className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-      <span className="hidden sm:inline">Destruct Now</span>
-      <span className="sm:hidden">Destruct</span>
+      <Bomb className="h-2.5 w-2.5 sm:h-3.5 sm:w-3.5" />
+      <span className="hidden xs:inline">Destruct</span>
     </Button>
   </AlertDialogTrigger>
   <AlertDialogContent className="bg-zinc-950 border-zinc-800">
@@ -314,18 +313,18 @@ Time Left
 
 
 
-   <ScrollArea className="flex-1 px-6 max-w-7xl mx-auto w-full">
-   <div className="space-y-4 py-6">
+   <ScrollArea className="flex-1 px-3 sm:px-6 max-w-7xl mx-auto w-full overflow-y-auto">
+   <div className="space-y-3 sm:space-y-4 py-3 sm:py-6">
 {/* Messages */}
 <AnimatePresence mode="popLayout">
 {messages?.messages.length===0 && (
   <motion.div
     initial={{ opacity: 0, scale: 0.9 }}
     animate={{ opacity: 1, scale: 1 }}
-    className="flex items-center justify-center h-[60vh]"
+    className="flex items-center justify-center min-h-[40vh] sm:h-[60vh]"
   >
-    <Card className="bg-zinc-900/50 border-zinc-800 p-12 backdrop-blur-sm">
-      <div className="flex flex-col items-center gap-4">
+    <Card className="bg-zinc-900/50 border-zinc-800 p-8 sm:p-12 backdrop-blur-sm">
+      <div className="flex flex-col items-center gap-3 sm:gap-4">
         <motion.div
           animate={{ 
             rotate: [0, 10, -10, 0],
@@ -333,9 +332,9 @@ Time Left
           }}
           transition={{ duration: 2, repeat: Infinity, repeatDelay: 1 }}
         >
-          <MessageCircle className="h-16 w-16 text-zinc-600" />
+          <MessageCircle className="h-12 w-12 sm:h-16 sm:w-16 text-zinc-600" />
         </motion.div>
-        <p className="text-zinc-500 text-sm font-mono text-center">
+        <p className="text-zinc-500 text-xs sm:text-sm font-mono text-center">
           No messages yet. Say hi! 👋
         </p>
       </div>
@@ -391,10 +390,10 @@ Time Left
 
    </div>
    </ScrollArea>
-   <div className="border-t border-zinc-800/50 p-4 bg-zinc-900/50 backdrop-blur-sm">
+   <div className="border-t border-zinc-800/50 p-2 sm:p-4 bg-zinc-900/50 backdrop-blur-sm flex-shrink-0">
    <div className="max-w-7xl mx-auto w-full">
-<div className="flex gap-3">
-    <div className="flex-1 space-y-2">
+<div className="flex gap-2 sm:gap-3">
+    <div className="flex-1 space-y-1 sm:space-y-2">
         <Input 
         value={input} 
         onChange={(e) => {
@@ -409,14 +408,14 @@ inputRef.current?.focus();
         ref={inputRef}
         type="text" 
         placeholder="Type your message..." 
-        className="flex-1 bg-zinc-950 border-zinc-800 focus-visible:border-green-500 text-zinc-100 placeholder:text-zinc-600 transition-all"
+        className="flex-1 bg-zinc-950 border-zinc-800 focus-visible:border-green-500 text-zinc-100 placeholder:text-zinc-600 transition-all h-9 sm:h-10 text-sm"
         autoFocus 
         />
         <div className="flex items-center justify-between px-1">
-          <span className={`text-xs ${isOverLimit ? 'text-red-500 font-bold' : charCount > 800 ? 'text-amber-500' : 'text-zinc-600'}`}>
+          <span className={`text-[10px] sm:text-xs ${isOverLimit ? 'text-red-500 font-bold' : charCount > 800 ? 'text-amber-500' : 'text-zinc-600'}`}>
             {charCount} / {MAX_CHARS}
           </span>
-          {isOverLimit && <span className="text-xs text-red-500 animate-pulse">Character limit exceeded!</span>}
+          {isOverLimit && <span className="text-[10px] sm:text-xs text-red-500 animate-pulse">Limit exceeded!</span>}
         </div>
     </div>
 
@@ -426,19 +425,19 @@ inputRef.current?.focus();
 }} 
 disabled={!input.trim() || isPending || isOverLimit}
 size="lg"
-className="bg-linear-to-r from-green-600 to-emerald-600 hover:from-green-500 hover:to-emerald-500 text-white transition-all hover:scale-105 active:scale-95"
+className="bg-linear-to-r from-green-600 to-emerald-600 hover:from-green-500 hover:to-emerald-500 text-white transition-all hover:scale-105 active:scale-95 h-9 sm:h-11 px-3 sm:px-4 text-xs sm:text-sm"
 >
 {isPending ? (
   <motion.div
     animate={{ rotate: 360 }}
     transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
   >
-    <Send className="h-4 w-4" />
+    <Send className="h-3 w-3 sm:h-4 sm:w-4" />
   </motion.div>
 ) : (
-  <Send className="h-4 w-4" />
+  <Send className="h-3 w-3 sm:h-4 sm:w-4" />
 )}
-SEND
+<span className="ml-1 sm:ml-2">SEND</span>
 </Button>
 </div>
 </div>

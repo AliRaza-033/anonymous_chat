@@ -255,7 +255,7 @@ function Lobby() {
                       className="flex items-center gap-2"
                     >
                       <ClockIcon className="h-3 w-3 text-green-500" />
-                      Room auto-destructs after 1 hour
+                      Room auto-destructs after 10 minutes
                     </motion.li>
                     <motion.li 
                       initial={{ opacity: 0, x: -10 }}

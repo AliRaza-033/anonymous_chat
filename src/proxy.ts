@@ -36,7 +36,7 @@ sameSite:"strict"
 
 )
 await redis.hset(`meta:${roomId}`,{
-    connected:JSON.stringify([...meta.connected,token])
+    connected:[...meta.connected,token]
 
 }
 )
