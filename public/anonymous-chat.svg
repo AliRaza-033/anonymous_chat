@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <!-- Background circle -->
+  <circle cx="100" cy="100" r="95" fill="#0a0a0a" stroke="#22c55e" stroke-width="3"/>
+  
+  <!-- Chat bubble -->
+  <path d="M60 70 C60 60, 70 50, 80 50 L120 50 C130 50, 140 60, 140 70 L140 100 C140 110, 130 120, 120 120 L90 120 L75 135 L75 120 L80 120 C70 120, 60 110, 60 100 Z" 
+        fill="#18181b" 
+        stroke="#22c55e" 
+        stroke-width="2.5"/>
+  
+  <!-- Anonymous mask/incognito symbol -->
+  <g transform="translate(100, 80)">
+    <!-- Glasses -->
+    <ellipse cx="-15" cy="0" rx="12" ry="10" fill="#22c55e" opacity="0.9"/>
+    <ellipse cx="15" cy="0" rx="12" ry="10" fill="#22c55e" opacity="0.9"/>
+    <line x1="-3" y1="0" x2="3" y2="0" stroke="#22c55e" stroke-width="2.5"/>
+    
+    <!-- Mustache -->
+    <path d="M -20 15 Q -10 12, 0 15 Q 10 12, 20 15" 
+          stroke="#22c55e" 
+          stroke-width="2.5" 
+          fill="none" 
+          stroke-linecap="round"/>
+  </g>
+  
+  <!-- Lock symbol at bottom right of chat bubble -->
+  <g transform="translate(125, 105)">
+    <rect x="0" y="4" width="10" height="8" rx="1" fill="#22c55e"/>
+    <path d="M 2 4 L 2 2 C 2 0.5, 3.5 -1, 5 -1 C 6.5 -1, 8 0.5, 8 2 L 8 4" 
+          stroke="#22c55e" 
+          stroke-width="1.5" 
+          fill="none"/>
+  </g>
+  
+  <!-- Decorative dots (encryption/security indicators) -->
+  <circle cx="50" cy="140" r="2" fill="#22c55e" opacity="0.6"/>
+  <circle cx="60" cy="145" r="2" fill="#22c55e" opacity="0.6"/>
+  <circle cx="140" cy="145" r="2" fill="#22c55e" opacity="0.6"/>
+  <circle cx="150" cy="140" r="2" fill="#22c55e" opacity="0.6"/>
+</svg>

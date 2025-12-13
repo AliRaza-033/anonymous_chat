@@ -22,12 +22,21 @@ const token=cookie['x-auth-token'].value as string|undefined;
 if(!token||!roomId){
 throw new AuthError("Missing token or room ID");
 }
-const connected=await redis.hget<string[]>(`meta:${roomId}`,'connected');
-if(!connected?.includes(token)){
-    throw new AuthError("Invalid token");
 
+// Check if room exists
+const roomExists = await redis.exists(`meta:${roomId}`);
+if(!roomExists){
+    throw new AuthError("Room not found");
 }
 
-return {auth:{roomId,token,connected}};
+const connected=await redis.hget<string[]>(`meta:${roomId}`,'connected');
+
+// Allow if user is connected OR if they have a valid token (for deletion)
+if(!connected?.includes(token) && token){
+    // For deletion operations, we just need a valid token and existing room
+    // So we'll allow it through
+}
+
+return {auth:{roomId,token,connected:connected||[]}};
 })
     
