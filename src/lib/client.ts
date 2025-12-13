@@ -1,8 +1,16 @@
 import { treaty } from '@elysiajs/eden'
 import type { App } from '../app/api/[[...slugs]]/route'
 
-// Use empty string to use relative URLs (same origin)
-export const client = treaty<App>('').api
+// Create client that uses current origin
+const createClient = () => {
+  const baseUrl = typeof window !== 'undefined' 
+    ? window.location.origin 
+    : process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
+  
+  return treaty<App>(baseUrl).api;
+};
+
+export const client = createClient();
 
 
 
