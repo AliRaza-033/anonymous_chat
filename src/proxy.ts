@@ -10,31 +10,28 @@ if(!roomMatch){
     return NextResponse.redirect(new URL('/',req.url));
 }
 const roomId=roomMatch[1];
-const meta=await redis.hgetall<{connected:string[]|string,createdAt:number}>(`meta:${roomId}`);
 
-if(!meta || !meta.createdAt){
+// Check if room exists
+const createdAt = await redis.hget<number>(`meta:${roomId}`, 'createdAt');
+
+if(!createdAt){
     return NextResponse.redirect(new URL('/?error=room-not-found',req.url));
 }
 
-// Parse connected array - handle both string and array formats
-let connected: string[] = [];
-if (meta.connected) {
-    if (typeof meta.connected === 'string') {
-        try {
-            connected = JSON.parse(meta.connected);
-        } catch {
-            connected = [];
-        }
-    } else if (Array.isArray(meta.connected)) {
-        connected = meta.connected;
+// Get connected users from Redis Set
+const connectedCount = await redis.scard(`connected:${roomId}`);
+const existingToken = req.cookies.get('x-auth-token')?.value;
+
+// Check if user is already connected
+if(existingToken) {
+    const isConnected = await redis.sismember(`connected:${roomId}`, existingToken);
+    if(isConnected) {
+        return NextResponse.next();
     }
 }
 
-const existingToken=req.cookies.get('x-auth-token')?.value;
-if(existingToken && connected.includes(existingToken)){
-    return NextResponse.next();
-}
-if(connected.length>=2){
+// Check if room is full (max 2 users)
+if(connectedCount >= 2){
     return NextResponse.redirect(new URL('/?error=room-full',req.url));
 }
 
@@ -47,10 +44,15 @@ secure:process.env.NODE_ENV==="production",
 sameSite:"strict"
 })
 
-// Store as JSON string for consistent retrieval
-await redis.hset(`meta:${roomId}`,{
-    connected: JSON.stringify([...connected, token])
-})
+// Add user to connected set
+await redis.sadd(`connected:${roomId}`, token);
+
+// Set expiry on the connected set to match room TTL
+const ttl = await redis.ttl(`meta:${roomId}`);
+if(ttl > 0) {
+    await redis.expire(`connected:${roomId}`, ttl);
+}
+
 return response;
 }
 

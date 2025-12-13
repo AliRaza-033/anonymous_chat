@@ -12,7 +12,6 @@ const rooms=new Elysia({prefix:'/room'})
     .post('/create',async()=>{
   const roomId=nanoid()
   await redis.hset(`meta:${roomId}`,{
-connected: JSON.stringify([]),
 createdAt:Date.now(),
   })
  
@@ -33,6 +32,7 @@ return {ttl:ttl>0? ttl :0}
   await Promise.all([
  redis.del(`meta:${auth.roomId}`),
 redis.del(`messages:${auth.roomId}`),
+redis.del(`connected:${auth.roomId}`),
 realtime.channel(auth.roomId).emit("destroy",{isDestroyed:true})
   ])
 return {success:true}
